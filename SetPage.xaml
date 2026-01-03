@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BluetoothMauiApp.SetPage"
+             Title="网关设置">
+    <VerticalStackLayout>
+        <Label 
+            Text="网关名称" x:Name="NetName"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Label 
+            Text="灯珠数量"  Grid.Row="1" Grid.Column="0"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Entry Placeholder="请输入数量"  Grid.Row="1" Grid.Column="1"  FontSize="20" />
+            <Label 
+            Text="亮度"  Grid.Row="2" Grid.Column="0"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Slider  x:Name="BrightSet" Minimum="0" Maximum="100"  Grid.Row="2" Grid.Column="1"  HeightRequest="50" />
+
+            <!--<Entry Placeholder="请输入亮度"  Grid.Row="2" Grid.Column="1"  FontSize="20" />-->
+            <Label      
+            Text="频率"  Grid.Row="3" Grid.Column="0"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Slider  x:Name="HzSet" Minimum="0" Maximum="100"  Grid.Row="3"  Grid.Column="1" HeightRequest="50" />
+            <!--<Entry Placeholder="请输入频率"  Grid.Row="3" Grid.Column="1"  FontSize="20" />-->
+            <Label      
+            Text="颜色"  Grid.Row="4" Grid.Column="0"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Picker Title="请选择颜色" x:Name="ColorPicker" Grid.Row="4" Grid.Column="1" FontSize="20" />
+            <Label 
+            Text="地址"  Grid.Row="5" Grid.Column="0"  FontSize="20" VerticalOptions="Center" HorizontalOptions="Center" />
+            <Entry Placeholder="请输入新地址"  Grid.Row="5" Grid.Column="1"  FontSize="20" />
+
+        </Grid>
+        <Button Text="发送"    Clicked="OnButtonSetClicked"   BackgroundColor="Green"/>
+
+    </VerticalStackLayout>
+</ContentPage>

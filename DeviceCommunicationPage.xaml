@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BluetoothMauiApp.DeviceCommunicationPage"
+             Title="设备通信">
+
+    <Grid RowDefinitions="Auto, *, Auto, Auto" Padding="20">
+        
+        <!-- 设备信息和连接状态 -->
+        <Frame Grid.Row="0" 
+               BackgroundColor="LightBlue" 
+               CornerRadius="10" 
+               Padding="15"
+               Margin="0,0,0,10">
+            <StackLayout>
+                <Label x:Name="DeviceInfoLabel" 
+                       Text="设备信息" 
+                       FontAttributes="Bold" 
+                       FontSize="Medium" />
+                       
+                <Label x:Name="ConnectionStatusLabel" 
+                       Text="未连接" 
+                       FontSize="Small" 
+                       TextColor="Red" />
+                       
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Button x:Name="ReconnectButton" 
+                            Text="重新连接" 
+                            Clicked="OnReconnectClicked"
+                            BackgroundColor="Orange"
+                            TextColor="White"
+                            WidthRequest="120" />
+                            
+                    <Button x:Name="UnpairButton" 
+                            Text="取消配对" 
+                            Clicked="OnUnpairClicked"
+                            BackgroundColor="Red"
+                            TextColor="White"
+                            WidthRequest="120" />
+                </StackLayout>
+            </StackLayout>
+        </Frame>
+
+        <!-- 接收数据显示区域 -->
+        <Frame Grid.Row="1" 
+               BackgroundColor="LightYellow" 
+               CornerRadius="10" 
+               Padding="15"
+               Margin="0,0,0,10">
+            <StackLayout>
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Label Text="接收数据:" 
+                           FontAttributes="Bold" 
+                           VerticalOptions="Center" />
+                    <Button x:Name="ClearReceiveButton" 
+                            Text="清空" 
+                            Clicked="OnClearReceiveClicked"
+                            FontSize="Small"
+                            HeightRequest="30"
+                            WidthRequest="60" />
+                </StackLayout>
+                
+                <ScrollView x:Name="ReceivedDataScrollView" 
+                           HeightRequest="200">
+                    <Label x:Name="ReceivedDataLabel" 
+                           Text="等待接收数据..." 
+                           FontFamily="Courier"
+                           FontSize="Small"
+                           BackgroundColor="White"
+                           Padding="10" />
+                </ScrollView>
+            </StackLayout>
+        </Frame>
+
+        <!-- 发送数据区域 -->
+        <Frame Grid.Row="2" 
+               BackgroundColor="LightGreen" 
+               CornerRadius="10" 
+               Padding="15"
+               Margin="0,0,0,10">
+            <StackLayout>
+                <Label Text="发送数据:" FontAttributes="Bold" />
+                
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Entry x:Name="SendDataEntry" 
+                           Placeholder="输入要发送的数据..." 
+                           HorizontalOptions="FillAndExpand" />
+                           
+                    <Button x:Name="SendButton" 
+                            Text="发送" 
+                            Clicked="OnSendClicked"
+                            BackgroundColor="Blue"
+                            TextColor="White"
+                            WidthRequest="80"
+                            IsEnabled="False" />
+                </StackLayout>
+                
+                <!-- 快捷发送按钮 -->
+                <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                    <Button Text="0xAA" Clicked="OnQuickSendClicked" FontSize="Small" />
+                    <Button Text="0x55" Clicked="OnQuickSendClicked" FontSize="Small" />
+                    <Button Text="Hello" Clicked="OnQuickSendClicked" FontSize="Small" />
+                    <Button Text="你好" Clicked="OnQuickSendClicked" FontSize="Small" />
+                    <Button Text="测试" Clicked="OnQuickSendClicked" FontSize="Small" />
+                    <Button Text="调试" Clicked="OnDebugClicked" FontSize="Small" BackgroundColor="Orange" />
+                </StackLayout>
+                
+                <!-- 数据格式选择 -->
+                <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                    <Label Text="数据格式:" VerticalOptions="Center" />
+                    <RadioButton x:Name="HexRadio" Content="HEX" IsChecked="True" />
+                    <RadioButton x:Name="TextRadio" Content="文本" />
+                </StackLayout>
+                
+                <!-- 文本编码选择 (仅在文本模式下显示) -->
+                <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,5,0,0" x:Name="EncodingSelectionLayout">
+                    <Label Text="文本编码:" VerticalOptions="Center" />
+                    <Picker x:Name="EncodingPicker" 
+                            Title="选择编码"
+                            HorizontalOptions="FillAndExpand">
+                        <Picker.Items>
+                            <x:String>UTF-8 (推荐)</x:String>
+                            <x:String>GB2312 (简体中文)</x:String>
+                            <x:String>GBK (扩展中文)</x:String>
+                            <x:String>Big5 (繁体中文)</x:String>
+                            <x:String>ASCII (英文)</x:String>
+                            <x:String>Unicode (UTF-16)</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+            </StackLayout>
+        </Frame>
+
+        <!-- 统计信息 -->
+        <Frame Grid.Row="3" 
+               BackgroundColor="LightGray" 
+               CornerRadius="10" 
+               Padding="10">
+            <StackLayout Orientation="Horizontal">
+                <Label x:Name="SendCountLabel" 
+                       Text="发送: 0" 
+                       FontSize="Small" />
+                <Label x:Name="ReceiveCountLabel" 
+                       Text="接收: 0" 
+                       FontSize="Small" 
+                       Margin="20,0,0,0" />
+                <Label x:Name="LastActivityLabel" 
+                       Text="最后活动: 无" 
+                       FontSize="Small" 
+                       Margin="20,0,0,0" />
+            </StackLayout>
+        </Frame>
+        
+    </Grid>
+</ContentPage>

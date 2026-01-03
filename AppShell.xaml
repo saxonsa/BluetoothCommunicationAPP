@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BluetoothMauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BluetoothMauiApp">
+    
+    <TabBar>
+        <Tab Title="数据">
+            <Tab.Icon>
+                <OnPlatform x:TypeArguments="ImageSource">
+                    <On Platform="iOS">
+                        <FontImageSource FontFamily="San Francisco" 
+                                       Glyph="&#xf080;" 
+                                       Color="Gray" 
+                                       Size="22" />
+                    </On>
+                    <On Platform="Android" Value="first_page.png" />
+                </OnPlatform>
+            </Tab.Icon>
+            <ShellContent
+                ContentTemplate="{DataTemplate local:DataPage}"
+                Route="DataPage" />
+        </Tab>
+        
+        <Tab Title="扫描">
+            <Tab.Icon>
+                <OnPlatform x:TypeArguments="ImageSource">
+                    <On Platform="iOS">
+                        <FontImageSource FontFamily="SF Symbols" 
+                                       Glyph="magnifyingglass" 
+                                       Color="Gray" 
+                                       Size="22" />
+                    </On>
+                    <On Platform="Android" Value="dotnet_bot.png" />
+                </OnPlatform>
+            </Tab.Icon>
+            <ShellContent
+                ContentTemplate="{DataTemplate local:BluetoothScanPage}"
+                Route="BluetoothScanPage" />
+        </Tab>
+        
+        <Tab Title="设置">
+            <Tab.Icon>
+                <OnPlatform x:TypeArguments="ImageSource">
+                    <On Platform="iOS">
+                        <FontImageSource FontFamily="SF Symbols" 
+                                       Glyph="gearshape.fill" 
+                                       Color="Gray" 
+                                       Size="22" />
+                    </On>
+                    <On Platform="Android" Value="second_page.png" />
+                </OnPlatform>
+            </Tab.Icon>
+            <ShellContent
+                ContentTemplate="{DataTemplate local:SetPage}"
+                Route="SetPage" />
+        </Tab>
+    </TabBar>
+</Shell>

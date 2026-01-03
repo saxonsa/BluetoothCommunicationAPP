@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>XSAppIconAssets</key>
+	<string>Assets.xcassets/appicon.appiconset</string>
+	
+	<!-- 蓝牙权限 - iOS 13+ 版本 -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>此应用需要蓝牙权限来连接和通信蓝牙设备，包括扫描附近的蓝牙低功耗设备</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>此应用需要蓝牙权限来扫描和连接蓝牙低功耗设备</string>
+	
+	<!-- 位置权限 - iOS 13+ 蓝牙扫描需要位置权限 -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>此应用需要位置权限来扫描附近的蓝牙设备。iOS要求访问位置信息才能扫描蓝牙低功耗设备。</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>此应用需要位置权限来扫描附近的蓝牙设备。iOS要求访问位置信息才能扫描蓝牙低功耗设备。</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>此应用需要位置权限来扫描附近的蓝牙设备。iOS要求访问位置信息才能扫描蓝牙低功耗设备。</string>
+	
+	<!-- 后台处理模式 -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+	</array>
+</dict>
+</plist>

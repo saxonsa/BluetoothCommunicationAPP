@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BluetoothMauiApp.DataPage"
+             Title="首页">
+    <!--<VerticalStackLayout>-->
+        <ScrollView>
+        <Label 
+            Text="当前在线状态!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Button Text="网关1" x:Name="myButton1"  Clicked="OnButtonNetClicked" Grid.Row="1" Grid.Column="0" BackgroundColor="Green" />
+            <Button Text="网关2"  x:Name="myButton2" Clicked="OnButtonNetClicked" Grid.Row="1" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关3"  x:Name="myButton3" Clicked="OnButtonNetClicked" Grid.Row="1" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关4" x:Name="myButton4"  Clicked="OnButtonNetClicked" Grid.Row="1" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关5" x:Name="myButton5"  Clicked="OnButtonNetClicked"   Grid.Row="1" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关6"  x:Name="myButton6"  Clicked="OnButtonNetClicked"  Grid.Row="2" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关7"  x:Name="myButton7"  Clicked="OnButtonNetClicked"  Grid.Row="2" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关8" x:Name="myButton8"  Clicked="OnButtonNetClicked"  Grid.Row="2" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关9" x:Name="myButton9"  Clicked="OnButtonNetClicked"   Grid.Row="2" Grid.Column="3" BackgroundColor="Green" />
+            <Button Text="网关10"  x:Name="myButton10"  Clicked="OnButtonNetClicked"  Grid.Row="2" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关11"  x:Name="myButton11"  Clicked="OnButtonNetClicked"  Grid.Row="3" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关12" x:Name="myButton12"  Clicked="OnButtonNetClicked"  Grid.Row="3" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关13"  x:Name="myButton13"  Clicked="OnButtonNetClicked"  Grid.Row="3" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关14"  x:Name="myButton14"  Clicked="OnButtonNetClicked"  Grid.Row="3" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关15" x:Name="myButton15"  Clicked="OnButtonNetClicked"  Grid.Row="3" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关16"  x:Name="myButton16"  Clicked="OnButtonNetClicked"  Grid.Row="4" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关17"  x:Name="myButton17"  Clicked="OnButtonNetClicked"  Grid.Row="4" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关18" x:Name="myButton18"  Clicked="OnButtonNetClicked"  Grid.Row="4" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关19"  x:Name="myButton19"  Clicked="OnButtonNetClicked"  Grid.Row="4" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关20"  x:Name="myButton20"  Clicked="OnButtonNetClicked"  Grid.Row="4" Grid.Column="4" BackgroundColor="Green"/>
+
+            <Button Text="网关21" x:Name="myButton21"  Clicked="OnButtonNetClicked"   Grid.Row="5" Grid.Column="0" BackgroundColor="Green" />
+            <Button Text="网关22"  x:Name="myButton22"  Clicked="OnButtonNetClicked"  Grid.Row="5" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关23"  x:Name="myButton23"  Clicked="OnButtonNetClicked"  Grid.Row="5" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关24" x:Name="myButton24"  Clicked="OnButtonNetClicked"  Grid.Row="5" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关25" x:Name="myButton25"  Clicked="OnButtonNetClicked"   Grid.Row="5" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关26"  x:Name="myButton26"  Clicked="OnButtonNetClicked"  Grid.Row="6" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关27"  x:Name="myButton27"  Clicked="OnButtonNetClicked"  Grid.Row="6" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关28" x:Name="myButton28"  Clicked="OnButtonNetClicked"  Grid.Row="6" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关29" x:Name="myButton29"  Clicked="OnButtonNetClicked"   Grid.Row="6" Grid.Column="3" BackgroundColor="Green" />
+            <Button Text="网关31"  x:Name="myButton30"  Clicked="OnButtonNetClicked"  Grid.Row="6" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关31"  x:Name="myButton31"  Clicked="OnButtonNetClicked"  Grid.Row="7" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关32" x:Name="myButton32"  Clicked="OnButtonNetClicked"  Grid.Row="7" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关33"  x:Name="myButton33"  Clicked="OnButtonNetClicked"  Grid.Row="7" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关34"  x:Name="myButton34"  Clicked="OnButtonNetClicked"  Grid.Row="7" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关35" x:Name="myButton35"  Clicked="OnButtonNetClicked"  Grid.Row="7" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关36"  x:Name="myButton36"  Clicked="OnButtonNetClicked"  Grid.Row="8" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关37"  x:Name="myButton37"  Clicked="OnButtonNetClicked"  Grid.Row="8" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关38" x:Name="myButton38"  Clicked="OnButtonNetClicked"  Grid.Row="8" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关39"  x:Name="myButton39"  Clicked="OnButtonNetClicked"  Grid.Row="8" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关40"  x:Name="myButton40"  Clicked="OnButtonNetClicked"  Grid.Row="8" Grid.Column="4" BackgroundColor="Green"/>
+
+            <Button Text="网关41" x:Name="myButton41"  Clicked="OnButtonNetClicked"   Grid.Row="9" Grid.Column="0" BackgroundColor="Green" />
+            <Button Text="网关42"  x:Name="myButton42"  Clicked="OnButtonNetClicked"  Grid.Row="9" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关43"  x:Name="myButton43"  Clicked="OnButtonNetClicked"  Grid.Row="9" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关44" x:Name="myButton44"  Clicked="OnButtonNetClicked"  Grid.Row="9" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关45" x:Name="myButton45"  Clicked="OnButtonNetClicked"   Grid.Row="9" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关46"  x:Name="myButton46"  Clicked="OnButtonNetClicked"  Grid.Row="10" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关47"  x:Name="myButton47"  Clicked="OnButtonNetClicked"  Grid.Row="10" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关48" x:Name="myButton48"  Clicked="OnButtonNetClicked"  Grid.Row="10" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关49" x:Name="myButton49"  Clicked="OnButtonNetClicked"   Grid.Row="10" Grid.Column="3" BackgroundColor="Green" />
+            <Button Text="网关50" x:Name="myButton50"  Clicked="OnButtonNetClicked"   Grid.Row="10" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关51" x:Name="myButton51"  Clicked="OnButtonNetClicked"   Grid.Row="11" Grid.Column="0" BackgroundColor="Green" />
+            <Button Text="网关52"  x:Name="myButton52"  Clicked="OnButtonNetClicked"  Grid.Row="11" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关53"  x:Name="myButton53"  Clicked="OnButtonNetClicked"  Grid.Row="11" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关54" x:Name="myButton54"  Clicked="OnButtonNetClicked"  Grid.Row="11" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关55" x:Name="myButton55"  Clicked="OnButtonNetClicked"   Grid.Row="11" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关56"  x:Name="myButton56"  Clicked="OnButtonNetClicked"  Grid.Row="12" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关57"  x:Name="myButton57"  Clicked="OnButtonNetClicked"  Grid.Row="12" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关58" x:Name="myButton58"  Clicked="OnButtonNetClicked"  Grid.Row="12" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关59" x:Name="myButton59"  Clicked="OnButtonNetClicked"   Grid.Row="12" Grid.Column="3" BackgroundColor="Green" />
+            <Button Text="网关60"  x:Name="myButton60"  Clicked="OnButtonNetClicked"  Grid.Row="12" Grid.Column="4" BackgroundColor="Green"/>
+
+            <Button Text="网关61"  x:Name="myButton61"  Clicked="OnButtonNetClicked"  Grid.Row="13" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关62" x:Name="myButton62"  Clicked="OnButtonNetClicked"  Grid.Row="13" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关63"  x:Name="myButton63"  Clicked="OnButtonNetClicked"  Grid.Row="13" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关64"  x:Name="myButton64"  Clicked="OnButtonNetClicked"  Grid.Row="13" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关65" x:Name="myButton65"  Clicked="OnButtonNetClicked"  Grid.Row="13" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关66"  x:Name="myButton66"  Clicked="OnButtonNetClicked"  Grid.Row="14" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关67"  x:Name="myButton67"  Clicked="OnButtonNetClicked"  Grid.Row="14" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关68" x:Name="myButton68"  Clicked="OnButtonNetClicked"  Grid.Row="14" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关69"  x:Name="myButton69"  Clicked="OnButtonNetClicked"  Grid.Row="14" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关70"  x:Name="myButton70"  Clicked="OnButtonNetClicked"  Grid.Row="14" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关71" x:Name="myButton71"  Clicked="OnButtonNetClicked"   Grid.Row="15" Grid.Column="0" BackgroundColor="Green" />
+            <Button Text="网关72"  x:Name="myButton72"  Clicked="OnButtonNetClicked"  Grid.Row="15" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关73"  x:Name="myButton73"  Clicked="OnButtonNetClicked"  Grid.Row="15" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关74" x:Name="myButton74"  Clicked="OnButtonNetClicked"  Grid.Row="15" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关75" x:Name="myButton75"  Clicked="OnButtonNetClicked"   Grid.Row="15" Grid.Column="4" BackgroundColor="Green" />
+            <Button Text="网关76"  x:Name="myButton76"  Clicked="OnButtonNetClicked"  Grid.Row="16" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关77"  x:Name="myButton77"  Clicked="OnButtonNetClicked"  Grid.Row="16" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关78" x:Name="myButton78"  Clicked="OnButtonNetClicked"  Grid.Row="16" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关79" x:Name="myButton79"  Clicked="OnButtonNetClicked"   Grid.Row="16" Grid.Column="3" BackgroundColor="Green" />
+            <Button Text="网关80"  x:Name="myButton80"  Clicked="OnButtonNetClicked"  Grid.Row="16" Grid.Column="4" BackgroundColor="Green"/>
+
+            <Button Text="网关81"  x:Name="myButton81"  Clicked="OnButtonNetClicked"  Grid.Row="17" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关82" x:Name="myButton82"  Clicked="OnButtonNetClicked"  Grid.Row="17" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关83"  x:Name="myButton83"  Clicked="OnButtonNetClicked"  Grid.Row="17" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关84"  x:Name="myButton84"  Clicked="OnButtonNetClicked"  Grid.Row="17" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关85" x:Name="myButton85"  Clicked="OnButtonNetClicked"  Grid.Row="17" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关86"  x:Name="myButton86"  Clicked="OnButtonNetClicked"  Grid.Row="18" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关87"  x:Name="myButton87"  Clicked="OnButtonNetClicked"  Grid.Row="18" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关88" x:Name="myButton88"  Clicked="OnButtonNetClicked"  Grid.Row="18" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关89"  x:Name="myButton89"  Clicked="OnButtonNetClicked"  Grid.Row="18" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关90"  x:Name="myButton90"  Clicked="OnButtonNetClicked"  Grid.Row="18" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关91"  x:Name="myButton91"  Clicked="OnButtonNetClicked"  Grid.Row="19" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关92" x:Name="myButton92"  Clicked="OnButtonNetClicked"  Grid.Row="19" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关93"  x:Name="myButton93"  Clicked="OnButtonNetClicked"  Grid.Row="19" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关94"  x:Name="myButton94"  Clicked="OnButtonNetClicked"  Grid.Row="19" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关95" x:Name="myButton95"  Clicked="OnButtonNetClicked"  Grid.Row="19" Grid.Column="4" BackgroundColor="Green"/>
+            <Button Text="网关96"  x:Name="myButton96"  Clicked="OnButtonNetClicked"  Grid.Row="20" Grid.Column="0" BackgroundColor="Green"/>
+            <Button Text="网关97"  x:Name="myButton97"  Clicked="OnButtonNetClicked"  Grid.Row="20" Grid.Column="1" BackgroundColor="Green"/>
+            <Button Text="网关98" x:Name="myButton98"  Clicked="OnButtonNetClicked"  Grid.Row="20" Grid.Column="2" BackgroundColor="Green"/>
+            <Button Text="网关99"  x:Name="myButton99"  Clicked="OnButtonNetClicked"  Grid.Row="20" Grid.Column="3" BackgroundColor="Green"/>
+            <Button Text="网关100"  x:Name="myButton100"  Clicked="OnButtonNetClicked"  Grid.Row="20" Grid.Column="4" FontSize="Micro" BackgroundColor="Green"/>
+
+        </Grid>
+
+        </ScrollView>
+    <!--</VerticalStackLayout>-->
+</ContentPage>

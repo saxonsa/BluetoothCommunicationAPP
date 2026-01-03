@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BluetoothMauiApp"
+             x:Class="BluetoothMauiApp.BluetoothScanPage"
+             Title="蓝牙扫描">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:BondedToBorderColorConverter x:Key="BondedToBorderConverter" />
+            <local:BondedToTextColorConverter x:Key="BondedToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+        
+        <!-- 标题和扫描按钮 -->
+        <StackLayout Grid.Row="0" Orientation="Vertical" Spacing="10">
+            <Label Text="蓝牙设备扫描" 
+                   FontSize="Large" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" />
+            
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Button x:Name="ScanButton" 
+                        Text="开始扫描" 
+                        Clicked="OnScanButtonClicked"
+                        BackgroundColor="LightBlue"
+                        IsEnabled="False" />
+                        
+                <Button x:Name="StopScanButton" 
+                        Text="停止扫描" 
+                        Clicked="OnStopScanButtonClicked"
+                        BackgroundColor="LightCoral"
+                        IsEnabled="False" />
+            </StackLayout>
+            
+            <ActivityIndicator x:Name="ScanningIndicator" 
+                             IsVisible="False" 
+                             IsRunning="False" 
+                             Color="Blue" />
+        </StackLayout>
+
+        <!-- 设备列表 -->
+        <ScrollView Grid.Row="1" Margin="0,20,0,0">
+            <StackLayout>
+                <Label Text="发现的设备:" FontAttributes="Bold" Margin="0,0,0,10" />
+                
+                <CollectionView x:Name="DeviceCollectionView" 
+                              ItemsSource="{Binding DiscoveredDevices}"
+                              SelectionMode="Single"
+                              SelectionChanged="OnDeviceSelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="5" Margin="2">
+                                <Frame BackgroundColor="White" 
+                                       CornerRadius="10" 
+                                       Padding="15"
+                                       HasShadow="True"
+                                       BorderColor="{Binding IsBonded, Converter={StaticResource BondedToBorderConverter}}">
+                                    
+                                    <!-- 添加点击手势 -->
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDeviceItemTapped"
+                                                            CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    
+                                    <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto,Auto,100">
+                                        
+                                        <!-- 设备名称 -->
+                                        <Label Grid.Row="0" Grid.Column="0"
+                                               Text="{Binding DisplayName}" 
+                                               FontAttributes="Bold" 
+                                               FontSize="16" 
+                                               TextColor="Black" />
+                                        
+                                        <!-- BLE 标志 -->
+                                        <Frame Grid.Row="0" Grid.Column="1" 
+                                               Grid.RowSpan="2"
+                                               BackgroundColor="DodgerBlue" 
+                                               CornerRadius="12" 
+                                               Padding="8,4"
+                                               HasShadow="False"
+                                               IsVisible="{Binding IsBluetoothLE}"
+                                               VerticalOptions="Center"
+                                               Margin="5,0,0,0">
+                                            <Label Text="BLE" 
+                                                   FontSize="10" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="White" 
+                                                   HorizontalOptions="Center" 
+                                                   VerticalOptions="Center" />
+                                        </Frame>
+                                        
+                                        <!-- 配对状态 -->
+                                        <Label Grid.Row="0" Grid.Column="2"
+                                               Text="{Binding BondState}" 
+                                               FontSize="12" 
+                                               TextColor="{Binding IsBonded, Converter={StaticResource BondedToColorConverter}}" 
+                                               VerticalOptions="Center" 
+                                               Margin="10,0,0,0" />
+                                        
+                                        <!-- 操作提示 -->
+                                        <StackLayout Grid.Row="0" Grid.Column="3" 
+                                                    VerticalOptions="Center"
+                                                    Margin="5,0,0,0">
+                                            
+                                            <!-- 已配对设备提示 -->
+                                            <Label Text="点击进入"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="Green"
+                                                   HorizontalOptions="Center"
+                                                   IsVisible="{Binding IsBonded}" />
+                                            
+                                            <!-- 未配对设备提示 -->
+                                            <Label Text="点击配对"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="DodgerBlue"
+                                                   HorizontalOptions="Center"
+                                                   IsVisible="{Binding IsNotBonded}" />
+                                            
+                                        </StackLayout>
+                                        
+                                        <!-- MAC地址 -->
+                                        <Label Grid.Row="1" Grid.Column="0"
+                                               Text="{Binding Address}" 
+                                               FontSize="13" 
+                                               TextColor="Gray" 
+                                               Margin="0,2,0,0" />
+                                        
+                                        <!-- 设备类型信息 -->
+                                        <Label Grid.Row="2" Grid.Column="0"
+                                               Grid.ColumnSpan="3"
+                                               Text="{Binding DeviceTypeInfo}" 
+                                               FontSize="11" 
+                                               TextColor="DarkGray" 
+                                               Margin="0,4,0,0" />
+                                    </Grid>
+                                </Frame>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+
+        <!-- 状态信息 -->
+        <StackLayout Grid.Row="2" Orientation="Vertical" Spacing="5">
+            <Label x:Name="StatusLabel" 
+                   Text="正在初始化蓝牙服务..." 
+                   FontSize="Small" 
+                   TextColor="Gray" 
+                   HorizontalOptions="Center" />
+            
+            <Label x:Name="SelectedDeviceLabel" 
+                   Text="" 
+                   FontSize="Small" 
+                   TextColor="Blue" 
+                   HorizontalOptions="Center" />
+        </StackLayout>
+        
+    </Grid>
+</ContentPage>
